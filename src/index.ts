@@ -16,6 +16,7 @@ import {
 } from './container-runner.js';
 import { closeDb, initDb } from './db/connection.js';
 import { runMigrations } from './db/migrations/index.js';
+import { getMessagingGroupByPlatform, updateMessagingGroup } from './db/messaging-groups.js';
 import { getSessionDriver } from './drivers/index.js';
 import { startActiveDeliveryPoll, startSweepDeliveryPoll, setDeliveryAdapter, stopDeliveryPolls } from './delivery.js';
 import { startHostInstanceLease, stopHostInstanceLease } from './host-instance.js';
@@ -134,6 +135,20 @@ async function main(): Promise<void> {
           platformId,
           name,
           isGroup,
+        });
+        // Persist the discovered display name: adapters sync chat subjects
+        // (e.g. WhatsApp group names) through this hook, and without a write
+        // the messaging_groups.name column stays null forever.
+        if (!name) return;
+        void (async () => {
+          const instance = adapter.instance ?? adapter.channelType;
+          const mg = await getMessagingGroupByPlatform(adapter.channelType, platformId, instance);
+          if (mg && mg.name !== name) {
+            await updateMessagingGroup(mg.id, { name });
+            log.info('Messaging group name updated from channel metadata', { id: mg.id, name });
+          }
+        })().catch((err) => {
+          log.warn('Failed to persist channel metadata name', { platformId, err });
         });
       },
       onAction(questionId, selectedOption, userId, address) {

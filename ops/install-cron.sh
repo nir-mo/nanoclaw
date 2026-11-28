@@ -23,6 +23,7 @@ cat >> "$TMP" <<EOF
 17 3 * * * $OPS_DIR/nightly-security-updates.sh >> $ROOT/logs/ops-security.log 2>&1 # nanoclaw-ops
 42 3 * * * $ROOT/scripts/cleanup-sessions.sh >> $ROOT/logs/ops-cleanup.log 2>&1 # nanoclaw-ops
 7 4 * * * $OPS_DIR/check-nanoclaw-update.sh >> $ROOT/logs/ops-update-check.log 2>&1 # nanoclaw-ops
+53 3 * * * /bin/bash -lc $OPS_DIR/engage-policy.sh >> $ROOT/logs/ops-engage.log 2>&1 # nanoclaw-ops
 EOF
 crontab "$TMP"
 rm -f "$TMP"
