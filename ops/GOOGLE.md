@@ -34,6 +34,9 @@ which `bootstrap.sh` runs after setup — so a rebuilt box gets it automatically
 
 ## Connecting an account (and reconnecting)
 
+> Shortcut: with the tunnel up, the portal console is directly reachable at
+> http://127.0.0.1:10254/connections — reconnect from there, no bot link needed.
+
 1. Open an SSH tunnel to OneCLI's portal (leave it open):
    ```bash
    ssh -i <key.pem> -L 10254:172.17.0.1:10254 ubuntu@<box>

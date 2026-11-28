@@ -85,6 +85,9 @@ fi
 # offline rebuild should still complete.
 bash ./ops/install-marketplace-skills.sh || true
 
+# Private-bot engagement policy: reply to everything in every WhatsApp chat.
+bash ./ops/engage-always.sh || true
+
 # 6. Ops cron jobs.
 bash ./ops/install-cron.sh
 
