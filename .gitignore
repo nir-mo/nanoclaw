@@ -68,3 +68,4 @@ forks.md
 
 # ops-managed skill (source in ops/skills/, installed by bootstrap)
 container/skills/nanoclaw-update-notice/
+container/skills/group-admin/

@@ -32,12 +32,12 @@ print(d.get("channel_type",""), d.get("is_group",0), d.get("name") or "")')
   case "$lower" in *bot*) want=pattern ;; esac
   case "$name" in *בוט*) want=pattern ;; esac
 
+  # One-way ratchet: only UPGRADE to always-reply on a name match. Never
+  # downgrade — operators can flip modes from chat (group-admin skill), and
+  # the nightly run must not fight those choices.
   if [ "$want" = "pattern" ] && [ "$mode" != "pattern" ]; then
     echo "[engage-policy] $id ($name) -> always-reply"
     ncl wirings update "$id" --engage-mode pattern --engage-pattern . >/dev/null
-  elif [ "$want" = "mention" ] && [ "$mode" != "mention" ]; then
-    echo "[engage-policy] $id ($name) -> lurk (mention + accumulate)"
-    ncl wirings update "$id" --engage-mode mention --ignored-message-policy accumulate >/dev/null
   fi
 done
 echo "[engage-policy] done"
