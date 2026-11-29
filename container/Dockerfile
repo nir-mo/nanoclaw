@@ -38,6 +38,7 @@ ARG BUN_VERSION=1.4.4
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update && apt-get install -y --no-install-recommends \
+        python3 \
         chromium \
         fonts-liberation \
         fonts-noto-color-emoji \
