@@ -39,6 +39,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update && apt-get install -y --no-install-recommends \
         python3 \
+        python3-pip \
         chromium \
         fonts-liberation \
         fonts-noto-color-emoji \
@@ -143,6 +144,10 @@ RUN mkdir -p /workspace/group /workspace/extra && \
 # Drop setuid-root from the binaries Debian ships (mount, su, passwd, ...). The
 # agent runs unprivileged and needs none of them.
 RUN find / -xdev -perm -4000 -type f -exec chmod u-s {} + || true
+
+
+# Python deps for marketplace skills (shopping-list: Google Sheets)
+RUN pip3 install --break-system-packages --no-cache-dir "gspread>=6" "google-auth>=2"
 
 USER node
 WORKDIR /workspace/group
