@@ -33,6 +33,20 @@ cron only *tells you* an update exists; you apply it by running
 `/update-nanoclaw` when you can supervise it. When an update is waiting, the
 check writes `logs/nanoclaw-update-available`.
 
+**Pulling your own fork commits also trips it.** The tripwire fires on any
+commit change, including a `git pull` of changes you merged yourself. Symptom:
+service crash-loops, `logs/nanoclaw.error.log` shows
+`Upgrade tripwire: install not on the sanctioned path`. For an intentional,
+verified change of your own, re-sanction and restart:
+
+```bash
+pnpm exec tsx scripts/upgrade-state.ts set
+bash setup/lib/restart.sh
+```
+
+(`upgrade-state.ts set` records the *current* commit — commit any local edits
+first.)
+
 ## Install
 
 One command deploys the whole box (timezone + Docker preflight + upstream setup + auto-compaction + cron):

@@ -19,6 +19,15 @@
 #
 # Prevention: open WhatsApp on that phone at least every couple of weeks (or keep
 # it powered on wifi) so the companion link doesn't auto-expire again.
+#
+# If a CLEAN attempt still fails ("Connection failed" on the phone, QR and code
+# alike), suspect a stale Baileys pin before anything else — WhatsApp changes the
+# pairing handshake server-side and old pins can't complete it (Dec 2026: rc14
+# failed everything, 7.2.0 fixed it). Compare
+#   npm view @whiskeysockets/baileys version
+# against package.json; bump (mind the 3-day release-age gate), pnpm install,
+# re-run. Rapid retries can also trip WhatsApp's link rate-limit — one clean
+# attempt, then wait.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
